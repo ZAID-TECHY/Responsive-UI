@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium SaaS Landing Page</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#050816;
+    --card:#0f172a;
+    --primary:#7c3aed;
+    --secondary:#3b82f6;
+    --accent:#06b6d4;
+    --text:#ffffff;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(20px);
+    background:rgba(5,8,22,.7);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:800;
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top left,#7c3aed40,transparent 40%),
+    radial-gradient(circle at bottom right,#06b6d440,transparent 40%),
+    var(--bg);
+}
+
+.hero-container{
+    max-width:1200px;
+    margin:auto;
+    padding:120px 20px 50px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:50px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    margin-bottom:25px;
+}
+
+
+.hero h1{
+    font-size:clamp(3.5rem,7vw,5.5rem);
+    line-height:1.05;
+    max-width:700px;
+}
+.gradient-text{
+    display:inline;
+    background:linear-gradient(
+        90deg,
+        #7c3aed,
+        #3b82f6,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+.hero-content{
+    max-width:650px;
+}
+
+/* .gradient-text{
+    display:inline-block;
+    background:linear-gradient(
+        90deg,
+        #7c3aed,
+        #3b82f6,
+        #06b6d4
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+} */
+
+.hero p{
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* BUTTON */
+
+.gradient-btn{
+    display:inline-block;
+    padding:16px 32px;
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+
+    background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #2563eb,
+    #06b6d4
+    );
+
+    background-size:300% 300%;
+    animation:gradientMove 5s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:30px;
+
+    animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+.chart{
+    height:220px;
+    border-radius:20px;
+    background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #2563eb
+    );
+}
+
+.stats-row{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.mini-card{
+    flex:1;
+    height:90px;
+    border-radius:15px;
+    background:rgba(255,255,255,.05);
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:var(--muted);
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.stat-card{
+    text-align:center;
+    padding:40px;
+}
+
+.stat-card h3{
+    font-size:2.5rem;
+    color:var(--accent);
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    border-radius:24px;
+    padding:35px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+
+    box-shadow:
+    0 0 50px rgba(124,58,237,.3);
+}
+
+.card h3{
+    margin:20px 0;
+}
+
+/* ================= PRICING ================= */
+
+.pricing{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.price-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    padding:40px;
+    border-radius:25px;
+}
+
+.featured{
+    border:2px solid var(--accent);
+    transform:scale(1.05);
+}
+
+.price{
+    font-size:4rem;
+    margin:20px 0;
+}
+
+.price-card ul{
+    list-style:none;
+    margin:30px 0;
+}
+
+.price-card li{
+    margin-bottom:15px;
+    color:var(--muted);
+}
+
+/* ================= TESTIMONIALS ================= */
+
+.testimonial{
+    background:rgba(255,255,255,.05);
+    padding:35px;
+    border-radius:20px;
+}
+
+.testimonial p{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+/* ================= FAQ ================= */
+
+.faq-item{
+    margin-bottom:20px;
+    padding:25px;
+    background:rgba(255,255,255,.05);
+    border-radius:15px;
+}
+
+.faq-item h3{
+    margin-bottom:10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:40px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:var(--muted);
+}
+
+/* ================= ANIMATION ================= */
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.hero-container{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.nav-links{
+    display:none;
+}
+}
+
+@media(max-width:600px){
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:2.3rem;
+}
+
+.section-title h2{
+    font-size:2rem;
+}
+
+.featured{
+    transform:none;
+}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-container">
+<div class="logo">Nova<span>Flow</span></div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-container">
+
+<div class="hero-content">
+
+<div class="badge">
+🚀 Trusted by 50,000+ businesses
+</div>
+
+<h1>
+    Build Stunning
+    <span class="gradient-text">Digital Experiences</span>
+    For The Future
+</h1>
+
+<p>
+Launch modern applications faster with our powerful platform,
+beautiful UI components and enterprise-grade infrastructure.
+</p>
+
+<a href="#" class="gradient-btn">
+Get Started
+</a>
+
+</div>
+
+<div class="dashboard">
+
+<div class="chart"></div>
+
+<div class="stats-row">
+<div class="mini-card"></div>
+<div class="mini-card"></div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>50K+</h3>
+<p>Customers</p>
+</div>
+
+<div class="stat-card">
+<h3>99.9%</h3>
+<p>Uptime</p>
+</div>
+
+<div class="stat-card">
+<h3>120+</h3>
+<p>Countries</p>
+</div>
+
+<div class="stat-card">
+<h3>24/7</h3>
+<p>Support</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Services</h2>
+<p>Everything you need to scale.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>⚡ Fast Performance</h3>
+<p>Lightning fast infrastructure and optimized architecture.</p>
+</div>
+
+<div class="card">
+<h3>🔒 Enterprise Security</h3>
+<p>Advanced security and compliance for growing businesses.</p>
+</div>
+
+<div class="card">
+<h3>📊 Analytics</h3>
+<p>Track user engagement with powerful dashboards.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pricing">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Pricing</h2>
+<p>Simple and transparent pricing.</p>
+</div>
+
+<div class="pricing">
+
+<div class="price-card">
+<h3>Starter</h3>
+<div class="price">$19</div>
+
+<ul>
+<li>1 Project</li>
+<li>Email Support</li>
+<li>Basic Analytics</li>
+</ul>
+
+<a href="#" class="gradient-btn">
+Choose Plan
+</a>
+
+</div>
+
+<div class="price-card featured">
+<h3>Professional</h3>
+<div class="price">$49</div>
+
+<ul>
+<li>Unlimited Projects</li>
+<li>Priority Support</li>
+<li>Advanced Analytics</li>
+</ul>
+
+<a href="#" class="gradient-btn">
+Choose Plan
+</a>
+
+</div>
+
+<div class="price-card">
+<h3>Enterprise</h3>
+<div class="price">$99</div>
+
+<ul>
+<li>Everything Included</li>
+<li>Dedicated Manager</li>
+<li>Custom Integrations</li>
+</ul>
+
+<a href="#" class="gradient-btn">
+Choose Plan
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Testimonials</h2>
+<p>What our customers say.</p>
+</div>
+
+<div class="cards">
+
+<div class="testimonial">
+<p>
+"This platform transformed our workflow and increased productivity by 200%."
+</p>
+<strong>Sarah Johnson</strong>
+</div>
+
+<div class="testimonial">
+<p>
+"Beautiful UI, amazing support, and incredible performance."
+</p>
+<strong>Michael Chen</strong>
+</div>
+
+<div class="testimonial">
+<p>
+"The best SaaS investment we made this year."
+</p>
+<strong>David Wilson</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<div class="section-title">
+<h2>FAQ</h2>
+<p>Frequently asked questions.</p>
+</div>
+
+<div class="faq-item">
+<h3>Is there a free trial?</h3>
+<p>Yes, we offer a 14-day free trial.</p>
+</div>
+
+<div class="faq-item">
+<h3>Can I cancel anytime?</h3>
+<p>Absolutely. No long-term contracts.</p>
+</div>
+
+<div class="faq-item">
+<h3>Do you offer enterprise plans?</h3>
+<p>Yes, custom enterprise solutions are available.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 NovaFlow. All rights reserved.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll('.card,.stat-card,.price-card,.faq-item,.testimonial')
+.forEach(el=>{
+el.classList.add("hidden");
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
